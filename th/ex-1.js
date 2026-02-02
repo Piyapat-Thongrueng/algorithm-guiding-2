@@ -7,6 +7,23 @@
 
 function heaviestBagPair(bagWeights) {
   // Start Coding Here
+  if (bagWeights.length < 2) {
+    return null;
+  }
+
+  // กำหนดค่านำหนักกระเป๋าสูงสุดไว้ที่ 0 ก่อน
+  let maxWeight = 0;
+  // กำหนดค่าคำตอบสุดท้ายที่เราจะรีเทิร์นออกไปจาก fn เป็น [] เปล่าไว้ก่อน เพราะผลลัพธ์สุดท้ายโจทย์ต้องการให้เรารีเทิร์นเป็น []
+  let maxWeightBagPair = [];
+  // length - 1 เพราะเราจะเช็คเป็นคู่ๆจนถึงตัวก่อนสุดท้าย ถ้าไม่ -1 จะเป็นการเปรียบเทียบค่าสุดท้ายกับ undefined (ตกขอบ) ผลลัพท์จะออกเป็น undefined
+  for (let i = 0; i < bagWeights.length - 1; i++) {
+    let currentWeight = bagWeights[i] + bagWeights[i + 1];
+    if (currentWeight > maxWeight) {
+      maxWeight = currentWeight;
+      maxWeightBagPair = [bagWeights[i], bagWeights[i + 1]];
+    }
+  }
+  return maxWeightBagPair;
 }
 
 console.log(heaviestBagPair([5, 8, 12, 15, 7]));
